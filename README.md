@@ -1,146 +1,120 @@
-# Object Oriented Programming Lab - Bookstore 
+# Python OOP Lab
 
-This scenario should encompass all of the topics provided in the module. Now that you’ve delved into creating a new class in Python it is now time to practice this concept.
+## Project Overview
 
-## The Scenario
+This project demonstrates the fundamental concepts of Object-Oriented Programming (OOP) in Python.
 
-You are tasked with building two different classes to aid with representing and modeling a bookstore. First will be a book object to allow for reading an online book and the second will be a coffee object as another object carried by the store. Both objects will have several attributes and functions to be called. 
+It contains two Python classes: `Book` and `Coffee`. Each class demonstrates how to create objects, define attributes, use properties, validate data, and implement methods.
 
-## Tools & Resources
+## Project Structure
 
-* [GitHub Repo](https://github.com/learn-co-curriculum/python-oop1-lab)
-* [Python Classes](https://docs.python.org/3/tutorial/classes.html)
-
-## Instructions
-
-### Set Up
-
-Before we begin coding, let's complete the initial setup for this lesson: 
-
-* Part 1: Fork and Clone- For this lesson, you will need the previously linked GitHub Repo:
-  * Go to the provided GitHub repository link.
-  * Fork the repository to your GitHub account.
-  * Clone the forked repository to your local machine.
-* Part 2: Open and Run File
-  * Open the project in VSCode.
-  * Run `pipenv install` to install all necessary dependencies.
-  * Run `pipenv shell` to enter the virtual environment.
-
-This lab is test-driven. You will write your code in `lib/book.py` and
-`lib/coffee.py`. Run the tests and work your way through the test errors one by
-one until you get everything passing.
-
-You're also encouraged to look at the test files to see what the tests are
-expecting to be able to do with your classes. These tests won't force you to
-use everything that you've learned in this module- feel free to add any
-features that might be useful!
-
-Note that there are separate test files for the two classes inside the `testing`
-folder. If you'd like to run the tests separately for the two classes, you can
-specify which test file to run:
-
-```console
-$ pytest -x testing/book_test.py
+```text
+python-oop1-lab/
+│
+├── lib/
+│   ├── book.py
+│   ├── coffee.py
+│   └── testing/
+│       ├── book_test.py
+│       └── coffee_test.py
+│
+├── Pipfile
+├── Pipfile.lock
+├── pytest.ini
+└── README.md
 ```
 
-or:
+## Features
 
-```console
-$ pytest -x testing/coffee_test.py
+### 1. Book Class
+
+The `Book` class demonstrates:
+
+- Creating book objects using a constructor (`__init__`).
+- Storing book titles and page counts.
+- Using properties and setters to validate page counts.
+- Ensuring page counts are integers.
+- Implementing a `turn_page()` method.
+
+### 2. Coffee Class
+
+The `Coffee` class demonstrates:
+
+- Creating coffee objects using a constructor (`__init__`).
+- Storing coffee sizes and prices.
+- Validating coffee sizes (Small, Medium, or Large).
+- Using properties and setters.
+- Implementing a `tip()` method that prints a message and increases the coffee price by 1.
+
+## Technologies Used
+
+- Python 3
+- Pytest
+- Git and GitHub
+- Pipenv
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Honorine01/python-oop1-lab.git
 ```
 
-Remember that the optional `-x` flag makes your tests stop after the first
-failure - this setting is ideal for test-driven development!
+2. Navigate into the project directory:
 
-### Task 1: Define the Problem
+```bash
+cd python-oop1-lab
+```
 
-Build a model for a book and a coffee
-<br />
-As a user, one should be able to:
-* Build a book object
-* Build a coffee object
-* Call to turn a book page
-* Call to tip for the coffee
+3. Install project dependencies:
 
-### Task 2: Determine the Design
+```bash
+pipenv install --dev
+```
 
-Book
-* Attributes:
-  * title
-  * page_Count
-* Methods:
-  * turn_page()
-Coffee
-* Attributes:
-  * size
-  * price
-* Methods:
-  * tip()
+4. Activate the virtual environment:
 
-### Task 3: Develop, Test, and Refine the Code
+```bash
+pipenv shell
+```
 
-#### Step 1: Feature Branch and Book Class
+## Running the Tests
 
-* Create Feature Branch
+Run all project tests using:
 
-* Create Book class:
-  * __init__:
-    * title
-      * Require user to input
-    * page_count
-      * Require user to input
-* Properties:
-  * page_count:
-    * Ensure it is an integer
-    * if not print “page_count must be an integer”
-* Methods:
-  * turn_page():
-    * Will print “Flipping the page...wow, you read fast!”
+```bash
+pytest
+```
 
-#### Step 2: Create Coffee Class & Push Feature Branch and Merge
+To test the Book class:
 
-* __init__:
-  * size
-    * Require user to input
-  * price
-    * Require user to input
-* Properties:
-  * Size
-    * Ensure size is either Small, Medium, or Large
-    * If not print “size must be Small, Medium, or Large”
-* Methods:
-  * tip():
-    * Will print “This coffee is great, here’s a tip!”
-    * Will increase price by 1 
+```bash
+pytest lib/testing/book_test.py
+```
 
-#### Step 3: Push Feature Branch and Merge
+To test the Coffee class:
 
-* Push feature branch and open a PR on GitHub
-* Merge to main
+```bash
+pytest lib/testing/coffee_test.py
+```
 
-### Task 4: Document and Maintain
+## Concepts Practised
 
-Best Practice documentation steps:
-* Add comments to code to explain purpose and logic. This clarifies intent / functionality of code to other developers
-* Add screenshot of completed work included in Markdown in README.
-* Update README text to reflect the functionality of the application following https://makeareadme.com.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data 
+- Object-Oriented Programming
+- Classes and Objects
+- Constructors (`__init__`)
+- Instance attributes
+- Properties and setters
+- Data validation
+- Instance methods
+- Automated testing with Pytest
+- Version control using Git and GitHub
 
-## Save your work and push to GitHub
+## Test Results
 
-Before you submit your solution, you need to save your progress with git.
-1. Add your changes to the staging area by executing git add .
-2. Create a commit by executing git commit -m "Your commit message"
-3. Push your commits to GitHub by executing git push origin main or git push origin master , depending on the name of your branch (use git branch to check on which branch you are).
+All 7 tests passed successfully.
 
-## Submission and Grading Criteria
+## Author
 
-1. Use the rubric in Canvas as a guide for how this lab is graded.
-2. Your submission will be automatically scored in CodeGrade, using the most recent commit. Remember to make sure you have pushed your commit to GitHub before submitting your assignment. 
-3. You can review your submission in CodeGrade and see your final score in your Canvas gradebook.
-4. When you are ready to submit, click the ***Load Lab: Object Oriented Programming (OOP)- Part 1- Bookstore*** button in Canvas to launch CodeGrade.
-  * Click on + Create Submission. Connect your repository for this lab.
-  * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas)
-
+Honorine Kosgei
